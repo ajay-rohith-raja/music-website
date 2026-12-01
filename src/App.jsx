@@ -178,7 +178,7 @@ function App() {
         <header className="topbar">
           <div className="logo">
             <Disc3 size={30} />
-            <span>ALL PHONK</span>
+            <span>ALL PHONKS</span>
           </div>
 
           <div className="search-box">
