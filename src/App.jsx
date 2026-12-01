@@ -189,6 +189,12 @@ function App() {
               onChange={e => setSearch(e.target.value)}
             />
           </div>
+
+          <button className="menu-button" aria-label="More options">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </header>
 
         <section className="hero">
