@@ -49,7 +49,112 @@ const songs = [
     artist: 'Rubikdice · Chilx · WAA',
     cover: '/covers/montagem_pegadora.jpg',
     audio: '/music/montagem_pegadora.mp3'
-  }
+  },
+  {
+    id: 7,
+    title: 'LUZ ROJA',
+    artist: 'bxkq',
+    cover: '/covers/luz_roja.jpg',
+    audio: '/music/luz_roja.mp4'
+  },
+  {
+    id: 8,
+    title: 'SEM CONTROLE',
+    artist: 'nightfxrce',
+    cover: '/covers/sem_controle.jpg',
+    audio: '/music/sem_controle.mp3'
+  },
+  {
+    id: 9,
+    title: 'NUNCA MUDA?',
+    artist: 'ScytherMane',
+    cover: '/covers/nunca_muda.jpg',
+    audio: '/music/nunca_muda.mp4'
+  },
+  {
+    id: 10,
+    title: 'COM MEDO!',
+    artist: 'Sayfalse',
+    cover: '/covers/com_medo.jpg',
+    audio: '/music/com_medo.mp4'
+  },
+  {
+    id: 11,
+    title: 'FUNK SIGILO (SLOWED)',
+    artist: 'h6itam',
+    cover: '/covers/funk_sigilo.jpg',
+    audio: '/music/funk_sigilo_s.mp4'
+  },
+  {
+    id: 12,
+    title: 'FUNK SIGILO',
+    artist: 'h6itam',
+    cover: '/covers/funk_sigilo.jpg',
+    audio: '/music/funk_sigilo.mp4'
+  },
+   {
+    id: 13,
+    title: 'SEM DEMORA',
+    artist: 'DJ SAMIR',
+    cover: '/covers/sem_demora.jpg',
+    audio: '/music/sem_demora.mp3'
+  },
+  {
+    id: 14,
+    title: 'TUCA DONKA',
+    artist: 'CURSEDEVIL',
+    cover: '/covers/tuca_donka.jpg',
+    audio: '/music/tuca_donka.mp4'
+  },
+  {
+    id: 15,
+    title: 'TREINAMENTO DE FORÇA',
+    artist: 'EUPHXRIA',
+    cover: '/covers/de_forca.jpg',
+    audio: '/music/de_forca.mp4'
+  },
+  {
+    id: 16,
+    title: 'BAILA LENTO (Slowed)',
+    artist: 'TheGoodVibe',
+    cover: '/covers/baila_lento.jpg',
+    audio: '/music/baila_lento.mp3'
+  },
+  {
+    id: 17,
+    title: 'MONTAGEM PESADELO',
+    artist: 'DJ FKU - LXNGVX',
+    cover: '/covers/montagem_pesadelo.jpg',
+    audio: '/music/montagem_pesadelo.mp3'
+  },
+  {
+    id: 18,
+    title: 'MONTAGEM XONADA',
+    artist: 'TheGoodVibe',
+    cover: '/covers/montagem_xonada.jpg',
+    audio: '/music/montagem_xonada.mp4'
+  },
+  {
+    id: 19,
+    title: 'MONTAGEM ALQUIMIA',
+    artist: 'h6itam',
+    cover: '/covers/montagem_alquimia.jpg',
+    audio: '/music/montagem_alquimia.mp4'
+  },
+  {
+    id: 20,
+    title: 'NO BATIDAO',
+    artist: 'MAFIA',
+    cover: '/covers/no_batidao.jpg',
+    audio: '/music/no_batidao.mp4'
+  },
+  {
+    id: 21,
+    title: 'MONTAGEM RUGADA',
+    artist: 'Sayfalse',
+    cover: '/covers/montagem_rugada.jpg',
+    audio: '/music/montagem_rugada.mp3'
+  },
 ]
 
 function formatTime(time) {
@@ -74,6 +179,23 @@ function App() {
   const [repeat, setRepeat] = useState(false)
 
   const [displayedSongs, setDisplayedSongs] = useState(songs)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const heroGifs = [
+  { src: '/covers/first.gif', duration: 5000 },
+  { src: '/covers/second.gif', duration: 5000 },
+  { src: '/covers/third.gif', duration: 17000 },
+  ]
+
+  const [currentGif, setCurrentGif] = useState(0)
+
+  useEffect(() => {
+  const timer = setTimeout(() => {
+    setCurrentGif((previous) => (previous + 1) % heroGifs.length)
+    }, heroGifs[currentGif].duration)
+
+    return () => clearTimeout(timer)
+    }, [currentGif])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -214,14 +336,17 @@ function App() {
             />
           </div>
 
-          <button className="menu-button" aria-label="More options">
+          <button className="menu-button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}>
             <span></span>
             <span></span>
             <span></span>
           </button>
         </header>
 
-        <section className="hero">
+        <section className="hero"  style={{ '--hero-gif': `url("${heroGifs[currentGif].src}")`}}>
           <div className="hero-content">
             <span className="hero-tag">THE SOUND OF THE UNDERGROUND</span>
             <h1>ENTER THE<br/><span>PHONK</span> WORLD.</h1>
@@ -386,6 +511,38 @@ function App() {
         </div>
 
       </footer>
+      {/* Side panel overlay */}
+      <button className={`menu-overlay ${menuOpen ? 'show' : ''}`}
+        onClick={() => setMenuOpen(false)}
+        aria-label="Close menu"
+        tabIndex={menuOpen ? 0 : -1}/>
+
+        {/* Side panel */}
+        <aside className={`side-panel ${menuOpen ? 'open' : ''}`}>
+        <div className="side-panel-header">
+        <h2>ALL PHONK</h2>
+
+        <button
+        className="close-menu"
+        onClick={() => setMenuOpen(false)}
+        aria-label="Close menu">
+        ×
+      </button>
+  </div>
+
+  <div className="side-panel-content">
+    <div className="announcement-icon">📢</div>
+
+    <h3>Something exciting is coming!</h3>
+
+    <p>
+      More songs will be added and new features
+      will be added soon.
+    </p>
+
+    <span className="coming-soon">STAY TUNED</span>
+  </div>
+</aside>
     </div>
   )
 }
