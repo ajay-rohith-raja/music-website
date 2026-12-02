@@ -589,32 +589,50 @@ button {
 }
 
 /* Keep space for the floating music player */
+
+/* Keep space for the floating music player */
 .app {
   padding-bottom: 165px;
 }
 
-/* Move player above the Netlify badge */
 .player {
   bottom: 48px;
   z-index: 10;
 }
 
-/* Tablet adjustments */
+body {
+  overflow-x: hidden;
+}
+
+/* Tablet layout */
 @media (max-width: 1000px) {
+  .main {
+    padding: 25px 4%;
+  }
+
+  .song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .app {
     padding-bottom: 165px;
   }
 
   .player {
     bottom: 48px;
+    grid-template-columns: 1fr 1.5fr;
   }
 
   .player-controls {
     max-width: 100%;
   }
+
+  .volume {
+    display: none;
+  }
 }
 
-/* Mobile responsive layout */
+/* Mobile layout */
 @media (max-width: 650px) {
   .app {
     padding-bottom: 210px;
@@ -624,16 +642,17 @@ button {
     padding: 16px 14px;
   }
 
-  /* Logo and menu on first row, search below */
   .topbar {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 14px;
+    margin-bottom: 22px;
   }
 
   .logo {
     grid-column: 1;
+    font-size: 21px;
   }
 
   .menu-button {
@@ -702,7 +721,6 @@ button {
     overflow-wrap: anywhere;
   }
 
-  /* Compact floating player */
   .player {
     bottom: 48px;
     grid-template-columns: 1fr;
@@ -758,9 +776,4 @@ button {
   .control-buttons {
     gap: 20px;
   }
-}
-
-/* Prevent horizontal scrolling */
-body {
-  overflow-x: hidden;
 }
