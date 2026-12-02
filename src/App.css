@@ -451,9 +451,7 @@ button {
 
 
 @media (max-width: 650px) {
-  body {
-  background: red !important;
-  }
+ 
   .app {
     padding-bottom: 150px;
   }
