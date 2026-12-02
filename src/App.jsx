@@ -1,5 +1,6 @@
 
 import { useState, useRef, useEffect } from 'react'
+
 import {
   Play, Pause, Search, Music2, SkipBack,
   SkipForward, Volume2, Shuffle, Repeat, Disc3
@@ -72,6 +73,8 @@ function App() {
   const [shuffle, setShuffle] = useState(false)
   const [repeat, setRepeat] = useState(false)
 
+  const [displayedSongs, setDisplayedSongs] = useState(songs)
+
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
@@ -88,9 +91,30 @@ function App() {
     }
   }, [playing, currentSong, volume])
 
-  const filteredSongs = songs.filter(song =>
+  const filteredSongs = displayedSongs.filter(song =>
     song.title.toLowerCase().includes(search.toLowerCase())
   )
+
+  function shuffleSongs() {
+    const shuffled = [...displayedSongs]
+
+    // Randomly rearrange the songs
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+    }
+
+    // Make sure a new arrangement is produced
+    if (
+      shuffled.length > 1 &&
+      shuffled.every((song, index) => song.id === displayedSongs[index].id)
+    ) {
+      [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]]
+   }
+
+    setDisplayedSongs(shuffled)
+    setShuffle(true)
+  }
 
   function playSong(song) {
     setCurrentSong(song)
@@ -291,18 +315,17 @@ function App() {
                 <p>Select a track to begin</p>
               </div>
             </>
-          )}
+          )}  
         </div>
 
         <div className="player-controls">
           <div className="control-buttons">
-            {/*<button
+            <button
               className={shuffle ? 'control-active' : ''}
-              onClick={() => setShuffle(!shuffle)}
-              title="Shuffle"
-            >
-              <Shuffle size={17}/>
-            </button> */}
+              onClick={shuffleSongs}
+              title="Shuffle song cards">
+              <Shuffle size={17} />
+            </button>
 
             <button onClick={previousSong} title="Previous">
               <SkipBack size={20}/>

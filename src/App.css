@@ -586,3 +586,180 @@ button {
   background: #211d2b;
   border-color: #c4a7ff;
 }
+
+/* Keep space for the floating music player */
+.app {
+  padding-bottom: 165px;
+}
+
+/* Move player above the Netlify badge */
+.player {
+  bottom: 48px;
+  z-index: 10;
+}
+
+/* Tablet adjustments */
+@media (max-width: 1000px) {
+  .app {
+    padding-bottom: 165px;
+  }
+
+  .player {
+    bottom: 48px;
+  }
+
+  .player-controls {
+    max-width: 100%;
+  }
+}
+
+/* Mobile responsive layout */
+@media (max-width: 650px) {
+  .app {
+    padding-bottom: 210px;
+  }
+
+  .main {
+    padding: 16px 14px;
+  }
+
+  /* Logo and menu on first row, search below */
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    grid-column: 1;
+  }
+
+  .menu-button {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .hero {
+    min-height: 240px;
+    padding: 22px;
+    margin-bottom: 35px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .song-card {
+    min-width: 0;
+    padding: 7px;
+  }
+
+  .cover-play {
+    opacity: 1;
+    transform: none;
+    width: 36px;
+    height: 36px;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .song-info {
+    padding: 10px 2px 4px;
+    gap: 5px;
+  }
+
+  .song-info h3 {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .song-info p {
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Compact floating player */
+  .player {
+    bottom: 48px;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 9px 12px;
+    min-height: auto;
+  }
+
+  .player-song {
+    justify-content: center;
+  }
+
+  .player-song img,
+  .empty-cover {
+    width: 36px;
+    height: 36px;
+  }
+
+  .player-song h4 {
+    font-size: 12px;
+  }
+
+  .player-controls {
+    max-width: 100%;
+  }
+
+  .control-buttons {
+    gap: 25px;
+    margin-bottom: 6px;
+  }
+
+  .progress {
+    display: flex;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .volume {
+    display: none;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .song-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 18px;
+  }
+
+  .control-buttons {
+    gap: 20px;
+  }
+}
+
+/* Prevent horizontal scrolling */
+body {
+  overflow-x: hidden;
+}
